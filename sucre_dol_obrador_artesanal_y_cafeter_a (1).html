@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sucre &amp; Dolç 🎀 Obrador Artesanal &amp; Specialty Coffee · Valencia</title>
+
+    <!-- Google Fonts: Fraunces (Serif amigable) & Quicksand (Sans-serif dulce y moderna) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Paleta personalizada Coquette / TikTok Café -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cremaRosa: '#FFF7F9',
+                        rosaPastel: '#FFE4EC',
+                        rosaSuave: '#FFD1DF',
+                        fresa: '#F45B84',
+                        fresaClaro: '#FF7AA2',
+                        matcha: '#88B07B',
+                        matchaSuave: '#E9F3E5',
+                        espresso: '#3D242B',
+                        espressoSuave: '#6E4F58',
+                    },
+                    fontFamily: {
+                        serif: ['"Fraunces"', 'Georgia', 'serif'],
+                        sans: ['"Quicksand"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'pink-soft': '0 12px 32px -8px rgba(244, 91, 132, 0.16)',
+                        'pink-card': '0 8px 24px -6px rgba(244, 91, 132, 0.12)',
+                        'pink-glow': '0 0 24px rgba(255, 122, 162, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF7F9;
+            color: #3D242B;
+        }
+
+        /* Ocultar scrollbar en tabs horizontales */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animación Marquee infinita */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 26s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Animación flotante para badges del Hero */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.8s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatSlow 4.2s ease-in-out 1.2s infinite;
+        }
+
+        /* Animación de entrada suave */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.35s ease-out forwards;
+        }
+
+        /* Animación pop del corazón */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+        .heart-pop {
+            animation: heartPop 0.3s ease-out;
+        }
+
+        /* Confetti simple en CSS */
+        @keyframes confettiFall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110px) rotate(360deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: absolute;
+            top: 0;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            animation: confettiFall 1.8s ease-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-rosaSuave selection:text-espresso overflow-x-hidden">
+
+    <!-- ==================== 1. BARRA SUPERIOR ANIMADA (MARQUEE) ==================== -->
+    <div class="bg-rosaPastel text-espresso border-b border-fresa/15 py-2.5 overflow-hidden text-xs sm:text-sm font-semibold tracking-wide">
+        <div class="animate-marquee">
+            <div class="flex items-center gap-6 px-3 whitespace-nowrap">
+                <span>🎀 Recién horneado cada mañana en Calle Jesús</span>
+                <span class="text-fresa">•</span>
+                <span>🍵 Ceremonial Matcha &amp; Iced Lattes</span>
+                <span class="text-fresa">•</span>
+                <span>🍪 Cookies XXL rellenas</span>
+                <span class="text-fresa">•</span>
+                <span>✨ Encargos para eventos &amp; Fallas</span>
+                <span class="text-fresa">•</span>
+            </div>
+            <!-- Duplicado para bucle infinito fluido -->
+            <div class="flex items-center gap-6 px-3 whitespace-nowrap" aria-hidden="true">
+                <span>🎀 Recién horneado cada mañana en Calle Jesús</span>
+                <span class="text-fresa">•</span>
+                <span>🍵 Ceremonial Matcha &amp; Iced Lattes</span>
+                <span class="text-fresa">•</span>
+                <span>🍪 Cookies XXL rellenas</span>
+                <span class="text-fresa">•</span>
+                <span>✨ Encargos para eventos &amp; Fallas</span>
+                <span class="text-fresa">•</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. NAVBAR PEGAJOSO (GLASSMORPHISM ROSADO) ==================== -->
+    <header class="sticky top-0 z-40 bg-cremaRosa/80 backdrop-blur-lg border-b border-fresa/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-fresa to-fresaClaro text-white flex items-center justify-center shadow-pink-card group-hover:scale-105 transition-transform text-lg">
+                        🎀
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-espresso block leading-none tracking-tight">Sucre &amp; Dolç</span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-fresa">Valencia · Café &amp; Bakery</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-espressoSuave">
+                    <a href="#virales" class="hover:text-fresa transition-colors">Virales 🔥</a>
+                    <a href="#carta" class="hover:text-fresa transition-colors">La Carta</a>
+                    <a href="#encargos" class="hover:text-fresa transition-colors">Encargos</a>
+                    <a href="#visitanos" class="hover:text-fresa transition-colors">Visítanos</a>
+                </nav>
+
+                <!-- Botones de acción -->
+                <div class="flex items-center gap-2.5">
+                    <!-- Botón Alérgenos -->
+                    <button id="open-allergen-btn" type="button"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-rosaPastel text-espresso text-xs font-bold hover:bg-rosaSuave transition-colors cursor-pointer">
+                        <span>🌾</span> Alérgenos
+                    </button>
+
+                    <!-- Botón Mi Pedido -->
+                    <button id="open-cart-btn" type="button" aria-label="Abrir Mi Pedido"
+                        class="flex items-center gap-2 bg-gradient-to-r from-fresa to-fresaClaro text-white px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-pink-card hover:shadow-pink-glow hover:-translate-y-0.5 transition-all cursor-pointer">
+                        <span>🛍️</span>
+                        <span class="hidden sm:inline">Mi Pedido</span>
+                        <span id="cart-badge" class="bg-white text-fresa text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+                    </button>
+
+                    <!-- Botón Menú Móvil -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Menú"
+                        class="md:hidden p-2.5 rounded-full bg-rosaPastel text-espresso hover:bg-rosaSuave transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cremaRosa/95 backdrop-blur-md border-t border-fresa/10 px-4 pt-2 pb-5 space-y-1.5 shadow-pink-soft">
+            <a href="#virales" class="mobile-link block px-4 py-2.5 rounded-full text-espresso font-bold hover:bg-rosaPastel">Virales 🔥</a>
+            <a href="#carta" class="mobile-link block px-4 py-2.5 rounded-full text-espresso font-bold hover:bg-rosaPastel">La Carta</a>
+            <a href="#encargos" class="mobile-link block px-4 py-2.5 rounded-full text-espresso font-bold hover:bg-rosaPastel">Encargos y B2B</a>
+            <a href="#visitanos" class="mobile-link block px-4 py-2.5 rounded-full text-espresso font-bold hover:bg-rosaPastel">Visítanos</a>
+            <button id="mobile-allergen-btn" type="button" class="w-full text-left px-4 py-2.5 rounded-full text-fresa font-bold hover:bg-rosaPastel">
+                🌾 Ver Carta de Alérgenos
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 3. HERO SECTION (ESTILO TIKTOK CAFÉ) ==================== -->
+        <section id="inicio" class="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-24">
+            <!-- Destellos pastel de fondo -->
+            <div class="absolute -top-24 -right-24 -z-10 w-[420px] h-[420px] bg-rosaSuave/55 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 -left-24 -z-10 w-[380px] h-[380px] bg-matchaSuave/80 rounded-full blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                    <!-- Texto Principal -->
+                    <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-fresa/20 shadow-pink-card text-xs font-bold text-fresa">
+                            <span>✨</span> Obrador artesanal &amp; Specialty Coffee en Valencia
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.08] tracking-tight">
+                            Tu rincón más <span class="italic text-fresa font-semibold">dulce y rosa</span> en el corazón de Valencia
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-espressoSuave leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
+                            Cookies XXL calentitas, croissants rellenos de crema de frambuesa y el mejor Iced Strawberry Matcha de la ciudad. Todo horneado a diario en nuestro obrador de Calle Jesús.
+                        </p>
+
+                        <!-- Botones CTA -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                            <a href="#carta"
+                                class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-fresa to-fresaClaro text-white font-bold text-sm shadow-pink-soft hover:shadow-pink-glow hover:-translate-y-0.5 transition-all text-center">
+                                Explorar la carta ✨
+                            </a>
+                            <a href="#encargos"
+                                class="w-full sm:w-auto px-8 py-4 rounded-full bg-white border-2 border-rosaSuave text-espresso font-bold text-sm hover:border-fresa hover:text-fresa transition-all text-center shadow-sm">
+                                Encargar tarta 🎂
+                            </a>
+                        </div>
+
+                        <!-- Mini stats simpáticos -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-4 text-xs font-bold text-espressoSuave">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-rosaPastel flex items-center justify-center text-sm">🍪</span>
+                                <span>Horneado cada mañana</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-matchaSuave flex items-center justify-center text-sm">🍵</span>
+                                <span>Matcha Ceremonial de Uji</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Collage Estético de Fotos con Etiquetas Flotantes -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="grid grid-cols-12 gap-4 items-center max-w-lg mx-auto lg:max-w-none">
+                            <!-- Foto grande izquierda -->
+                            <div class="col-span-7 relative">
+                                <div class="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-pink-soft border-4 border-white bg-gradient-to-br from-rosaPastel to-rosaSuave">
+                                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80"
+                                         alt="Repostería rosa artesanal de Sucre & Dolç"
+                                         onerror="this.style.display='none'"
+                                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                </div>
+
+                                <!-- Badge flotante 1 -->
+                                <div class="animate-float absolute -top-4 -left-3 sm:-left-6 bg-white/95 backdrop-blur-md px-4 py-2 rounded-full shadow-pink-soft border border-rosaSuave flex items-center gap-1.5 text-xs font-bold text-espresso">
+                                    <span>🔥</span> Viral en Valencia
+                                </div>
+
+                                <!-- Badge flotante 3 -->
+                                <div class="animate-float-delayed absolute -bottom-4 left-4 bg-espresso text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 text-xs font-bold">
+                                    <span>📍</span> Calle Jesús
+                                </div>
+                            </div>
+
+                            <!-- Columna derecha con 2 fotos -->
+                            <div class="col-span-5 space-y-4">
+                                <div class="relative">
+                                    <div class="aspect-square rounded-[2rem] overflow-hidden shadow-pink-soft border-4 border-white bg-gradient-to-br from-matchaSuave to-rosaPastel">
+                                        <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                                             alt="Iced Matcha Latte"
+                                             onerror="this.style.display='none'"
+                                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                    </div>
+                                    <!-- Badge flotante 2 -->
+                                    <div class="animate-float-delayed absolute -top-3 -right-2 sm:-right-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-pink-soft border border-rosaSuave flex items-center gap-1 text-xs font-bold text-espresso">
+                                        <span>⭐</span> 4.9 en Google
+                                    </div>
+                                </div>
+
+                                <div class="aspect-[4/3] rounded-[2rem] overflow-hidden shadow-pink-soft border-4 border-white bg-gradient-to-br from-rosaPastel to-fresaClaro/30">
+                                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"
+                                         alt="Cookies XXL recién horneadas"
+                                         onerror="this.style.display='none'"
+                                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. LOS VIRALES DE TIKTOK ==================== -->
+        <section id="virales" class="py-16 bg-gradient-to-b from-rosaPastel/55 to-cremaRosa border-y border-fresa/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-4 py-1 rounded-full bg-white text-fresa text-xs font-extrabold uppercase tracking-wider shadow-sm mb-3">
+                        ✨ Best Sellers
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                        Los Virales de <span class="italic text-fresa">TikTok</span>
+                    </h2>
+                    <p class="text-espressoSuave mt-2 text-sm sm:text-base font-medium">
+                        Los favoritos que vuelan cada mañana. ¡Pídelos antes de que se agoten!
+                    </p>
+                </div>
+
+                <!-- Grid de 4 Virales -->
+                <div id="viral-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Inyectado dinámicamente con JS para conectar directo al carrito -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. LA CARTA INTERACTIVA ==================== -->
+        <section id="carta" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-fresa">Obrador &amp; Cafetería</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">La Carta de Sucre &amp; Dolç</h2>
+                        <p class="text-espressoSuave text-sm sm:text-base font-medium mt-1">
+                            Elige tus favoritos y resérvalos para recoger sin colas en Calle Jesús.
+                        </p>
+                    </div>
+                    <button id="open-allergen-btn-2" type="button"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-rosaSuave text-espresso text-xs font-bold shadow-sm hover:border-fresa hover:text-fresa transition-colors cursor-pointer self-start md:self-auto">
+                        <span>🌾</span> Consultar Alérgenos
+                    </button>
+                </div>
+
+                <!-- Filtros de categoría -->
+                <div id="category-tabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8">
+                    <button data-category="Todos" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-fresa text-white shadow-pink-card cursor-pointer">
+                        ✨ Todos
+                    </button>
+                    <button data-category="Bollería & Cookies" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-white text-espressoSuave border border-rosaSuave hover:bg-rosaPastel cursor-pointer">
+                        🍪 Bollería &amp; Cookies
+                    </button>
+                    <button data-category="Tartas" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-white text-espressoSuave border border-rosaSuave hover:bg-rosaPastel cursor-pointer">
+                        🎂 Tartas
+                    </button>
+                    <button data-category="Matcha & Café" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-white text-espressoSuave border border-rosaSuave hover:bg-rosaPastel cursor-pointer">
+                        🍵 Matcha &amp; Café
+                    </button>
+                    <button data-category="Especiales Valencia" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-white text-espressoSuave border border-rosaSuave hover:bg-rosaPastel cursor-pointer">
+                        🍊 Especiales Valencia
+                    </button>
+                </div>
+
+                <!-- Grid de productos -->
+                <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Inyectado dinámicamente con JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. MINI GALERÍA TIKTOK / REELS (9:16) ==================== -->
+        <section class="py-16 bg-rosaPastel/45 border-y border-fresa/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-fresa">Comunidad Dulce</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">
+                            Visto en <span class="italic text-fresa">@sucreydolc.vlc</span>
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-espressoSuave">
+                        ¡Dale al corazón ❤️ en tu momento favorito!
+                    </p>
+                </div>
+
+                <div id="reels-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <!-- Inyectado con JS para interactividad de likes -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. ENCARGOS PERSONALIZADOS Y B2B ==================== -->
+        <section id="encargos" class="py-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-[2.5rem] p-6 sm:p-10 shadow-pink-soft border border-rosaSuave relative overflow-hidden">
+                    <!-- Detalle pastel -->
+                    <div class="absolute -top-12 -right-12 w-36 h-36 bg-rosaPastel rounded-full -z-0 opacity-70"></div>
+
+                    <div class="relative z-10 text-center max-w-xl mx-auto mb-8">
+                        <span class="inline-block px-4 py-1 rounded-full bg-rosaPastel text-fresa text-xs font-extrabold uppercase tracking-wider mb-3">
+                            🎂 Eventos &amp; Hostelería
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                            Encargos Personalizados y B2B
+                        </h2>
+                        <p class="text-sm text-espressoSuave font-medium mt-2">
+                            Tartas aesthetic para cumpleaños, campañas de Fallas y Pascua, o suministro diario para cafeterías de Valencia.
+                        </p>
+                    </div>
+
+                    <!-- Selector Tipo de Encargo -->
+                    <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-1.5 bg-cremaRosa rounded-full border border-rosaSuave mb-7">
+                        <button type="button" id="tab-personal"
+                            class="py-3 px-4 rounded-full text-xs sm:text-sm font-bold bg-fresa text-white shadow-sm transition-all cursor-pointer">
+                            🎀 Encargo Personal / Evento
+                        </button>
+                        <button type="button" id="tab-b2b"
+                            class="py-3 px-4 rounded-full text-xs sm:text-sm font-bold text-espressoSuave hover:text-fresa transition-all cursor-pointer">
+                            ☕ Suministro B2B (Cafeterías)
+                        </button>
+                    </div>
+
+                    <!-- Formulario -->
+                    <form id="order-form" class="relative z-10 space-y-4">
+                        <input type="hidden" id="order-mode" value="Encargo Personal / Evento">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="f-name" class="block text-xs font-bold text-espresso mb-1.5 ml-2">Tu nombre o empresa *</label>
+                                <input type="text" id="f-name" required placeholder="Ej. Paula / Café Ruzafa"
+                                    class="w-full px-5 py-3 rounded-full bg-cremaRosa border border-rosaSuave text-sm text-espresso placeholder:text-espressoSuave/50 focus:outline-none focus:border-fresa focus:ring-2 focus:ring-fresa/20">
+                            </div>
+                            <div>
+                                <label for="f-contact" class="block text-xs font-bold text-espresso mb-1.5 ml-2">WhatsApp o Email *</label>
+                                <input type="text" id="f-contact" required placeholder="Ej. 612 345 678"
+                                    class="w-full px-5 py-3 rounded-full bg-cremaRosa border border-rosaSuave text-sm text-espresso placeholder:text-espressoSuave/50 focus:outline-none focus:border-fresa focus:ring-2 focus:ring-fresa/20">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="f-date" class="block text-xs font-bold text-espresso mb-1.5 ml-2">Fecha deseada *</label>
+                                <input type="date" id="f-date" required
+                                    class="w-full px-5 py-3 rounded-full bg-cremaRosa border border-rosaSuave text-sm text-espresso focus:outline-none focus:border-fresa focus:ring-2 focus:ring-fresa/20">
+                            </div>
+                            <div>
+                                <label for="f-type" class="block text-xs font-bold text-espresso mb-1.5 ml-2">¿Qué te gustaría encargar? *</label>
+                                <select id="f-type" required
+                                    class="w-full px-5 py-3 rounded-full bg-cremaRosa border border-rosaSuave text-sm text-espresso focus:outline-none focus:border-fresa focus:ring-2 focus:ring-fresa/20">
+                                    <option value="Tarta Coquette / Cumpleaños">Tarta Coquette / Cumpleaños 🎂</option>
+                                    <option value="Caja de Cookies XXL para Evento">Caja de Cookies XXL para Evento 🍪</option>
+                                    <option value="Campaña Fallas / Pascua / Navidad">Campaña Fallas / Pascua / Navidad 🍊</option>
+                                    <option value="Suministro B2B Hostelería">Suministro B2B para Cafetería ☕</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="f-notes" class="block text-xs font-bold text-espresso mb-1.5 ml-2">Cuéntanos tu idea (sabores, colores, alérgenos...)</label>
+                            <textarea id="f-notes" rows="3" placeholder="Ej. Tarta rosa con lazos de 12 raciones sabor pistacho y frambuesa..."
+                                class="w-full px-5 py-3.5 rounded-3xl bg-cremaRosa border border-rosaSuave text-sm text-espresso placeholder:text-espressoSuave/50 focus:outline-none focus:border-fresa focus:ring-2 focus:ring-fresa/20 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-4 rounded-full bg-gradient-to-r from-fresa to-fresaClaro text-white font-bold text-sm shadow-pink-soft hover:shadow-pink-glow hover:-translate-y-0.5 transition-all cursor-pointer">
+                            Enviar mi solicitud dulce 💌
+                        </button>
+                    </form>
+
+                    <!-- Mensaje de confirmación bonito -->
+                    <div id="order-success" class="hidden relative z-10 text-center py-8 space-y-4 animate-fade-up">
+                        <div class="w-16 h-16 rounded-full bg-rosaPastel text-3xl flex items-center justify-center mx-auto shadow-sm">
+                            🎀
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-espresso">¡Recibido con mucho amor!</h3>
+                        <p id="order-success-text" class="text-sm text-espressoSuave max-w-md mx-auto font-medium leading-relaxed"></p>
+                        <button type="button" id="order-reset-btn"
+                            class="px-6 py-2.5 rounded-full bg-rosaPastel text-fresa text-xs font-bold hover:bg-rosaSuave transition-colors cursor-pointer">
+                            Hacer otro encargo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. VISÍTANOS ==================== -->
+        <section id="visitanos" class="py-16 bg-rosaPastel/50 border-t border-fresa/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 space-y-5">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-fresa">Ven a saludarnos</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                            Te esperamos en <span class="italic text-fresa">Calle Jesús</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-espressoSuave font-medium leading-relaxed">
+                            Nuestro obrador y cafetería rosa está a un paso del centro de Valencia y Patraix. ¡Ideal para tu próximo brunch, merienda o foto de Instagram!
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="bg-white p-5 rounded-3xl shadow-pink-card border border-rosaSuave">
+                                <p class="text-lg mb-1">📍</p>
+                                <h3 class="font-bold text-sm text-espresso">Dirección</h3>
+                                <p class="text-xs text-espressoSuave font-medium mt-1">Calle Jesús, 46007 Valencia<br>Metro Jesús / Plaza España</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-3xl shadow-pink-card border border-rosaSuave">
+                                <p class="text-lg mb-1">🕒</p>
+                                <h3 class="font-bold text-sm text-espresso">Horarios</h3>
+                                <p class="text-xs text-espressoSuave font-medium mt-1">L–V: 07:30 – 20:30<br>S–D: 08:30 – 20:00</p>
+                            </div>
+                        </div>
+
+                        <!-- Botones redes sociales -->
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-espresso text-white text-xs font-bold hover:bg-fresa transition-colors shadow-sm">
+                                📸 Síguenos en Instagram
+                            </a>
+                            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-espresso border border-rosaSuave text-xs font-bold hover:border-fresa hover:text-fresa transition-colors shadow-sm">
+                                🎵 Ver nuestro TikTok
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Visual Mapa Cute -->
+                    <div class="lg:col-span-6">
+                        <div class="bg-white rounded-[2.5rem] p-6 sm:p-8 shadow-pink-soft border-4 border-white relative overflow-hidden min-h-[300px] flex flex-col justify-between bg-gradient-to-br from-cremaRosa via-rosaPastel/60 to-matchaSuave/40">
+                            <div class="flex justify-between text-[11px] font-bold text-espressoSuave">
+                                <span class="bg-white/90 px-3 py-1 rounded-full shadow-sm">← Patraix</span>
+                                <span class="bg-white/90 px-3 py-1 rounded-full shadow-sm">Centro · Plaza España →</span>
+                            </div>
+
+                            <div class="my-8 flex flex-col items-center">
+                                <div class="bg-gradient-to-r from-fresa to-fresaClaro text-white px-6 py-3.5 rounded-full shadow-pink-glow flex items-center gap-2.5 animate-float">
+                                    <span class="text-xl">🎀</span>
+                                    <div>
+                                        <p class="font-serif font-bold text-base leading-none">Sucre &amp; Dolç</p>
+                                        <p class="text-[11px] text-white/90 font-semibold mt-0.5">Calle Jesús, 46007 Valencia</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/95 backdrop-blur-sm p-4 rounded-2xl flex items-center justify-between gap-3 border border-rosaSuave">
+                                <span class="text-xs font-bold text-espresso">🚇 A 3 min de Metro Jesús</span>
+                                <a href="https://maps.google.com/?q=Calle+Jesus+46007+Valencia" target="_blank" rel="noopener noreferrer"
+                                    class="text-xs font-extrabold text-fresa hover:underline">
+                                    Cómo llegar →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER CON DATOS MERCANTILES ==================== -->
+    <footer class="bg-espresso text-cremaRosa/85 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <span class="font-serif text-2xl font-bold text-white">Sucre &amp; Dolç 🎀</span>
+                    <p class="text-xs text-rosaSuave font-semibold mt-1">Obrador Artesanal &amp; Specialty Coffee · Valencia</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-5 text-xs font-bold">
+                    <a href="#virales" class="hover:text-fresaClaro transition-colors">Virales</a>
+                    <a href="#carta" class="hover:text-fresaClaro transition-colors">La Carta</a>
+                    <a href="#encargos" class="hover:text-fresaClaro transition-colors">Encargos</a>
+                    <a href="#visitanos" class="hover:text-fresaClaro transition-colors">Visítanos</a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-cremaRosa/60 text-center sm:text-left">
+                <p><strong>Sucre &amp; Dolç, S.L.</strong> · Calle Jesús, 46007 Valencia · CNAE 1071 &amp; 5630</p>
+                <p>© 2026 Sucre &amp; Dolç, S.L. · Plan APPCC y Control de Alérgenos activo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 9. DRAWER LATERAL (CARRITO DE RESERVA) ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div id="cart-backdrop" class="absolute inset-0 bg-espresso/40 backdrop-blur-xs"></div>
+        <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-cremaRosa shadow-2xl flex flex-col">
+            <!-- Cabecera -->
+            <div class="p-6 bg-white border-b border-rosaSuave flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Mi Pedido 🛍️</h3>
+                    <p class="text-xs font-semibold text-espressoSuave">Recogida en Calle Jesús, Valencia</p>
+                </div>
+                <button id="close-cart-btn" type="button" aria-label="Cerrar"
+                    class="w-9 h-9 rounded-full bg-rosaPastel text-espresso font-bold hover:bg-rosaSuave transition-colors cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Lista de productos -->
+            <div id="cart-items" class="flex-grow overflow-y-auto p-5 space-y-3"></div>
+
+            <!-- Pie con total -->
+            <div id="cart-footer" class="p-6 bg-white border-t border-rosaSuave space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-espressoSuave">Total estimado</span>
+                    <span id="cart-total" class="font-serif text-2xl font-bold text-fresa">0,00 €</span>
+                </div>
+                <button id="confirm-order-btn" type="button" disabled
+                    class="w-full py-3.5 rounded-full bg-gradient-to-r from-fresa to-fresaClaro text-white font-bold text-sm shadow-pink-card hover:shadow-pink-glow disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer">
+                    Confirmar reserva en tienda ✨
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== MODAL DE CONFIRMACIÓN CON CONFETTI ==================== -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div id="success-backdrop" class="absolute inset-0 bg-espresso/50 backdrop-blur-xs"></div>
+        <div class="relative bg-white rounded-[2.5rem] max-w-sm w-full p-8 text-center shadow-2xl border-4 border-rosaPastel overflow-hidden animate-fade-up">
+            <!-- Confetti decorativo -->
+            <div class="confetti-piece bg-fresa" style="left: 15%; animation-delay: 0s;"></div>
+            <div class="confetti-piece bg-matcha" style="left: 35%; animation-delay: 0.4s;"></div>
+            <div class="confetti-piece bg-fresaClaro" style="left: 55%; animation-delay: 0.2s;"></div>
+            <div class="confetti-piece bg-yellow-300" style="left: 75%; animation-delay: 0.6s;"></div>
+            <div class="confetti-piece bg-rosaSuave" style="left: 88%; animation-delay: 0.3s;"></div>
+
+            <div class="w-16 h-16 rounded-full bg-rosaPastel text-3xl flex items-center justify-center mx-auto mb-4">
+                🎀
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-espresso">¡Yaaay! Pedido reservado</h3>
+            <p class="text-sm text-espressoSuave font-medium mt-2 leading-relaxed">
+                Tus dulces te estarán esperando recién hechos en <strong>Calle Jesús, 46007 Valencia</strong>.
+            </p>
+            <p id="order-code-badge" class="inline-block mt-4 px-4 py-1.5 rounded-full bg-rosaPastel text-fresa font-mono text-xs font-bold"></p>
+            <button id="close-success-modal" type="button"
+                class="mt-6 w-full py-3 rounded-full bg-fresa text-white font-bold text-sm hover:bg-fresaClaro transition-colors cursor-pointer">
+                ¡Genial, gracias! 💗
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 10. MODAL CARTA DE ALÉRGENOS ==================== -->
+    <div id="allergen-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div id="allergen-backdrop" class="absolute inset-0 bg-espresso/50 backdrop-blur-xs"></div>
+        <div class="relative bg-cremaRosa rounded-[2.5rem] max-w-lg w-full p-6 sm:p-8 shadow-2xl border-4 border-white animate-fade-up">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-fresa">Seguridad Alimentaria · APPCC</span>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Carta de Alérgenos</h3>
+                </div>
+                <button id="close-allergen-modal" type="button"
+                    class="w-9 h-9 rounded-full bg-rosaPastel text-espresso font-bold hover:bg-rosaSuave cursor-pointer">✕</button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-espressoSuave font-medium mb-5">
+                En <strong>Sucre &amp; Dolç</strong> cuidamos cada detalle. Aquí tienes la guía de iconos que verás en nuestra carta:
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 mb-5">
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-rosaSuave">
+                    <span class="text-xl">🌾</span>
+                    <div>
+                        <p class="text-xs font-bold text-espresso">Gluten</p>
+                        <p class="text-[11px] text-espressoSuave">Trigo, espelta</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-rosaSuave">
+                    <span class="text-xl">🥛</span>
+                    <div>
+                        <p class="text-xs font-bold text-espresso">Lácteos</p>
+                        <p class="text-[11px] text-espressoSuave">Mantequilla, leche</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-rosaSuave">
+                    <span class="text-xl">🥚</span>
+                    <div>
+                        <p class="text-xs font-bold text-espresso">Huevo</p>
+                        <p class="text-[11px] text-espressoSuave">Bollería y tartas</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-rosaSuave">
+                    <span class="text-xl">🌰</span>
+                    <div>
+                        <p class="text-xs font-bold text-espresso">Frutos secos</p>
+                        <p class="text-[11px] text-espressoSuave">Pistacho, almendra</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-matchaSuave text-espresso text-xs font-semibold leading-relaxed">
+                🍵 <strong>Opciones vegetales:</strong> Todos nuestros Iced Lattes y Matcha se pueden preparar con bebida de avena o soja sin coste extra.
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST DE AVISO ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-espresso text-white px-5 py-3 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+        <span>🎀</span>
+        <span id="toast-text">Añadido a tu pedido</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Catálogo de productos (con virales + carta completa)
+        const products = [
+            {
+                id: 1,
+                name: "Iced Strawberry Matcha",
+                category: "Matcha & Café",
+                price: 4.50,
+                viral: true,
+                badge: "🔥 Top TikTok",
+                badgeColor: "bg-matcha text-white",
+                description: "Puré casero de fresas naturales, leche cremosa (o avena) y matcha ceremonial de Uji.",
+                allergens: ["🥛"],
+                img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "Cookie XXL de Pistacho",
+                category: "Bollería & Cookies",
+                price: 3.90,
+                viral: true,
+                badge: "💗 Favorito",
+                badgeColor: "bg-fresa text-white",
+                description: "Crujiente por fuera, fundente por dentro y rellena de crema 100% pistacho siciliano.",
+                allergens: ["🌾", "🥛", "🥚", "🌰"],
+                img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "Croissant Roll de Frambuesa",
+                category: "Bollería & Cookies",
+                price: 4.20,
+                viral: true,
+                badge: "🎀 Viral",
+                badgeColor: "bg-fresaClaro text-white",
+                description: "Hojaldre circular de mantequilla relleno de crema diplomática de frambuesa y glaseado rosa.",
+                allergens: ["🌾", "🥛", "🥚"],
+                img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "Tarta de Queso Lotus",
+                category: "Tartas",
+                price: 4.90,
+                viral: true,
+                badge: "🍵 Trending",
+                badgeColor: "bg-espresso text-white",
+                description: "Ultra cremosa al horno con base crujiente y cobertura fundente de galleta Lotus Biscoff.",
+                allergens: ["🌾", "🥛", "🥚"],
+                img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "Iced Caramel Vanilla Latte",
+                category: "Matcha & Café",
+                price: 3.80,
+                viral: false,
+                description: "Doble espresso de especialidad sobre hielo con sirope artesanal de vainilla y caramelo.",
+                allergens: ["🥛"],
+                img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "Tarta Coquette de Fresa",
+                category: "Tartas",
+                price: 5.20,
+                viral: false,
+                description: "Bizcocho esponjoso de vainilla con chantilly rosa, fresas frescas y decoración de lazos.",
+                allergens: ["🌾", "🥛", "🥚"],
+                img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 7,
+                name: "Coca de Llanda Valenciana",
+                category: "Especiales Valencia",
+                price: 3.20,
+                viral: false,
+                description: "Nuestra receta tradicional con ralladura de naranja de Valencia, canela y costra crujiente.",
+                allergens: ["🌾", "🥛", "🥚"],
+                img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 8,
+                name: "Buñuelos de Calabaza (6 uds)",
+                category: "Especiales Valencia",
+                price: 4.80,
+                viral: false,
+                description: "Especialidad de Fallas recién hecha, súper esponjosos y acompañados de azúcar o chocolate.",
+                allergens: ["🌾"],
+                img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 9,
+                name: "Mona de Pascua Artesanal",
+                category: "Especiales Valencia",
+                price: 4.60,
+                viral: false,
+                description: "Bollo tierno con aroma de azahar y huevo de chocolate rosa. ¡Un clásico renovado!",
+                allergens: ["🌾", "🥛", "🥚"],
+                img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // Datos para la galería estilo TikTok / Reels
+        const reels = [
+            {
+                id: 1,
+                title: "ASMR rompiendo nuestra Cookie XXL de Pistacho 🍪✨",
+                views: "48.2K",
+                likes: 3420,
+                liked: false,
+                img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 2,
+                title: "Prepara conmigo un Iced Strawberry Matcha 🍓🍵",
+                views: "92.5K",
+                likes: 6810,
+                liked: false,
+                img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 3,
+                title: "Decorando una tarta coquette con lazos en Calle Jesús 🎀",
+                views: "31.9K",
+                likes: 2150,
+                liked: false,
+                img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 4,
+                title: "7:30 AM sacando los Croissant Rolls del horno 🥐💖",
+                views: "64.1K",
+                likes: 4930,
+                liked: false,
+                img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+
+        // Estado
+        let activeCategory = "Todos";
+        let cart = [];
+
+        const formatPrice = (p) => p.toFixed(2).replace('.', ',') + ' €';
+
+        // 2. Renderizar Virales de TikTok
+        function renderVirals() {
+            const container = document.getElementById('viral-grid');
+            const virals = products.filter(p => p.viral);
+
+            container.innerHTML = virals.map(item => `
+                <article class="bg-white rounded-[2rem] overflow-hidden shadow-pink-card border border-rosaSuave/80 flex flex-col justify-between hover:-translate-y-1.5 transition-all group">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-rosaPastel to-rosaSuave">
+                            <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-extrabold shadow-sm ${item.badgeColor}">
+                                ${item.badge}
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                <h3 class="font-serif text-lg font-bold text-espresso leading-snug">${item.name}</h3>
+                                <span class="font-bold text-fresa text-sm whitespace-nowrap">${formatPrice(item.price)}</span>
+                            </div>
+                            <p class="text-xs text-espressoSuave font-medium leading-relaxed">${item.description}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button type="button" onclick="addToCart(${item.id})"
+                            class="w-full py-2.5 rounded-full bg-rosaPastel text-fresa text-xs font-extrabold hover:bg-fresa hover:text-white transition-colors cursor-pointer">
+                            + Añadir al pedido
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 3. Renderizar La Carta
+        function renderMenu() {
+            const container = document.getElementById('menu-grid');
+            const filtered = activeCategory === "Todos"
+                ? products
+                : products.filter(p => p.category === activeCategory);
+
+            container.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-[2rem] p-4 shadow-pink-card border border-rosaSuave/70 flex flex-col justify-between hover:shadow-pink-soft transition-all animate-fade-up">
+                    <div class="flex gap-4">
+                        <div class="w-24 h-24 rounded-2xl overflow-hidden shrink-0 bg-gradient-to-br from-rosaPastel to-matchaSuave">
+                            <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-grow min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-serif text-base font-bold text-espresso leading-tight">${item.name}</h3>
+                                <span class="font-extrabold text-fresa text-sm whitespace-nowrap">${formatPrice(item.price)}</span>
+                            </div>
+                            <p class="text-xs text-espressoSuave font-medium mt-1 line-clamp-2">${item.description}</p>
+                            <div class="flex items-center gap-1 mt-2 text-xs" title="Alérgenos">
+                                ${item.allergens.map(a => `<span class="bg-cremaRosa px-1.5 py-0.5 rounded-md border border-rosaSuave">${a}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addToCart(${item.id})"
+                        class="mt-4 w-full py-2.5 rounded-full bg-cremaRosa border border-rosaSuave text-espresso text-xs font-extrabold hover:bg-fresa hover:text-white hover:border-fresa transition-all cursor-pointer">
+                        + Añadir
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        // Filtros de pestañas
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeCategory = btn.dataset.category;
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('bg-fresa', 'text-white', 'shadow-pink-card');
+                    b.classList.add('bg-white', 'text-espressoSuave', 'border', 'border-rosaSuave');
+                });
+                btn.classList.remove('bg-white', 'text-espressoSuave', 'border', 'border-rosaSuave');
+                btn.classList.add('bg-fresa', 'text-white', 'shadow-pink-card');
+                renderMenu();
+            });
+        });
+
+        // 4. Renderizar Galería TikTok / Reels con likes interactivos
+        function renderReels() {
+            const container = document.getElementById('reels-grid');
+            container.innerHTML = reels.map(r => `
+                <div class="relative aspect-[9/16] rounded-[2rem] overflow-hidden shadow-pink-card border-4 border-white bg-gradient-to-b from-rosaPastel to-espresso group">
+                    <img src="${r.img}" alt="${r.title}" onerror="this.style.display='none'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <!-- Gradiente inferior legible -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/15 to-transparent"></div>
+
+                    <!-- Badge vistas -->
+                    <div class="absolute top-3 left-3 bg-black/35 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+                        ▶ ${r.views}
+                    </div>
+
+                    <!-- Botón Like interactivo -->
+                    <button type="button" onclick="toggleLike(${r.id})"
+                        class="absolute bottom-16 right-3 flex flex-col items-center gap-0.5 text-white cursor-pointer">
+                        <span id="heart-${r.id}" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-lg hover:scale-110 transition-transform">
+                            ${r.liked ? '❤️' : '🤍'}
+                        </span>
+                        <span class="text-[11px] font-extrabold drop-shadow">${r.likes.toLocaleString('es-ES')}</span>
+                    </button>
+
+                    <!-- Caption -->
+                    <div class="absolute bottom-3 left-3 right-14 text-white">
+                        <p class="text-[11px] sm:text-xs font-bold leading-snug drop-shadow">${r.title}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleLike(id) {
+            const reel = reels.find(r => r.id === id);
+            if (!reel) return;
+            reel.liked = !reel.liked;
+            reel.likes += reel.liked ? 1 : -1;
+            renderReels();
+            const heartEl = document.getElementById(`heart-${id}`);
+            if (heartEl) heartEl.classList.add('heart-pop');
+        }
+
+        // 5. Lógica del Carrito
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartItemsEl = document.getElementById('cart-items');
+        const cartBadge = document.getElementById('cart-badge');
+        const cartTotalEl = document.getElementById('cart-total');
+        const confirmOrderBtn = document.getElementById('confirm-order-btn');
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            const existing = cart.find(i => i.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...product, qty: 1 });
+
+            updateCart();
+            showToast(`"${product.name}" añadido 💗`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            updateCart();
+        }
+
+        function updateCart() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+            cartBadge.textContent = count;
+            cartTotalEl.textContent = formatPrice(total);
+            confirmOrderBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = `
+                    <div class="text-center py-14 space-y-2">
+                        <div class="text-4xl">🧁</div>
+                        <p class="font-serif text-lg font-bold text-espresso">Tu bolsita está vacía</p>
+                        <p class="text-xs text-espressoSuave font-medium max-w-xs mx-auto">Añade cookies, tartas o un Iced Matcha para reservarlo en tienda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItemsEl.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-rosaSuave shadow-xs">
+                    <div class="min-w-0">
+                        <h4 class="font-serif font-bold text-sm text-espresso truncate">${item.name}</h4>
+                        <p class="text-xs font-extrabold text-fresa">${formatPrice(item.price)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="changeQty(${item.id}, -1)"
+                            class="w-7 h-7 rounded-full bg-rosaPastel text-espresso font-bold hover:bg-rosaSuave cursor-pointer">−</button>
+                        <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+                        <button type="button" onclick="changeQty(${item.id}, 1)"
+                            class="w-7 h-7 rounded-full bg-rosaPastel text-espresso font-bold hover:bg-rosaSuave cursor-pointer">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Abrir / cerrar carrito
+        const openCart = () => { cartDrawer.classList.remove('hidden'); document.body.classList.add('overflow-hidden'); };
+        const closeCart = () => { cartDrawer.classList.add('hidden'); document.body.classList.remove('overflow-hidden'); };
+
+        document.getElementById('open-cart-btn').addEventListener('click', openCart);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+        document.getElementById('cart-backdrop').addEventListener('click', closeCart);
+
+        // Confirmar reserva -> Modal con confetti
+        const successModal = document.getElementById('success-modal');
+        confirmOrderBtn.addEventListener('click', () => {
+            const code = 'SD-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('order-code-badge').textContent = `Código de recogida: ${code}`;
+            cart = [];
+            updateCart();
+            closeCart();
+            successModal.classList.remove('hidden');
+        });
+        document.getElementById('close-success-modal').addEventListener('click', () => successModal.classList.add('hidden'));
+        document.getElementById('success-backdrop').addEventListener('click', () => successModal.classList.add('hidden'));
+
+        // 6. Modal Alérgenos
+        const allergenModal = document.getElementById('allergen-modal');
+        const openAllergens = () => allergenModal.classList.remove('hidden');
+        const closeAllergens = () => allergenModal.classList.add('hidden');
+
+        document.getElementById('open-allergen-btn').addEventListener('click', openAllergens);
+        document.getElementById('open-allergen-btn-2').addEventListener('click', openAllergens);
+        document.getElementById('mobile-allergen-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.add('hidden');
+            openAllergens();
+        });
+        document.getElementById('close-allergen-modal').addEventListener('click', closeAllergens);
+        document.getElementById('allergen-backdrop').addEventListener('click', closeAllergens);
+
+        // 7. Formulario Encargos / B2B
+        const tabPersonal = document.getElementById('tab-personal');
+        const tabB2B = document.getElementById('tab-b2b');
+        const orderMode = document.getElementById('order-mode');
+        const fType = document.getElementById('f-type');
+        const orderForm = document.getElementById('order-form');
+        const orderSuccess = document.getElementById('order-success');
+
+        tabPersonal.addEventListener('click', () => {
+            orderMode.value = 'Encargo Personal / Evento';
+            tabPersonal.classList.add('bg-fresa', 'text-white', 'shadow-sm');
+            tabPersonal.classList.remove('text-espressoSuave');
+            tabB2B.classList.remove('bg-fresa', 'text-white', 'shadow-sm');
+            tabB2B.classList.add('text-espressoSuave');
+            fType.value = 'Tarta Coquette / Cumpleaños';
+        });
+
+        tabB2B.addEventListener('click', () => {
+            orderMode.value = 'Suministro B2B (Cafeterías)';
+            tabB2B.classList.add('bg-fresa', 'text-white', 'shadow-sm');
+            tabB2B.classList.remove('text-espressoSuave');
+            tabPersonal.classList.remove('bg-fresa', 'text-white', 'shadow-sm');
+            tabPersonal.classList.add('text-espressoSuave');
+            fType.value = 'Suministro B2B Hostelería';
+        });
+
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('f-name').value.trim();
+            const date = document.getElementById('f-date').value;
+            document.getElementById('order-success-text').innerHTML =
+                `¡Gracias, <strong>${name}</strong>! Hemos recibido tu solicitud de <strong>${fType.value}</strong> para el <strong>${date}</strong>. Te escribiremos súper pronto desde nuestro obrador.`;
+            orderForm.classList.add('hidden');
+            orderSuccess.classList.remove('hidden');
+        });
+
+        document.getElementById('order-reset-btn').addEventListener('click', () => {
+            orderForm.reset();
+            orderSuccess.classList.add('hidden');
+            orderForm.classList.remove('hidden');
+        });
+
+        // 8. Menú Móvil & Toast
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+        });
+
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+        }
+
+        // Inicializar
+        renderVirals();
+        renderMenu();
+        renderReels();
+        updateCart();
+    </script>
+</body>
+</html>
